@@ -102,10 +102,9 @@ public class CommandProjecteAutoEmc extends CommandBase {
             try {
                 moze_intel.projecte.api.proxy.IEMCProxy proxy = moze_intel.projecte.api.ProjectEAPI.getEMCProxy();
                 if (proxy != null && proxy.hasValue(target)) {
-                    info = "EMC=" + proxy.getValue(target)
-                        + (proxy.getValue(target) >= Integer.MAX_VALUE - 1 ? " (ProjectE 的 int 表上限,精确值请装 PE-E-GTNH)"
-                            : "")
-                        + ", 来源=ProjectE";
+                    double v = proxy.getValue(target);
+                    info = "EMC=" + (Double.isFinite(v) ? java.math.BigDecimal.valueOf(v).toPlainString() : String.valueOf(v))
+                        + ", 来源=ProjectGTNH";
                 }
             } catch (Throwable ignored) {
                 // 查询失败就不显示 EMC 信息

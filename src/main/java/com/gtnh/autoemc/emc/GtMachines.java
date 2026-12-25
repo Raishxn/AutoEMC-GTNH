@@ -165,7 +165,7 @@ public final class GtMachines {
             if (d == null || d.mPrefix == null
                 || d.mMaterial == null
                 || d.mMaterial.mMaterial == null
-                || d.mPrefix.mMaterialAmount <= 0) {
+                || d.mPrefix.getMaterialAmount() <= 0) {
                 return null;
             }
             OrePrefixes base;
@@ -180,7 +180,7 @@ public final class GtMachines {
             } else {
                 return null;
             }
-            if (base.mMaterialAmount <= 0) {
+            if (base.getMaterialAmount() <= 0) {
                 return null;
             }
             ItemStack baseStack = GTOreDictUnificator.get(base, d.mMaterial.mMaterial, 1);
@@ -201,7 +201,7 @@ public final class GtMachines {
         }
         try {
             ItemData d = GTOreDictUnificator.getAssociation(key.toStack());
-            return d == null || d.mPrefix == null ? 0L : d.mPrefix.mMaterialAmount;
+            return d == null || d.mPrefix == null ? 0L : d.mPrefix.getMaterialAmount();
         } catch (Throwable t) {
             return 0L;
         }
@@ -219,7 +219,7 @@ public final class GtMachines {
         }
         try {
             ItemData d = GTOreDictUnificator.getAssociation(key.toStack());
-            if (d == null || d.mPrefix == null || d.mPrefix.mMaterialAmount <= 0) {
+            if (d == null || d.mPrefix == null || d.mPrefix.getMaterialAmount() <= 0) {
                 return false;
             }
             return isMaterialFormPrefix(d.mPrefix);
@@ -721,7 +721,7 @@ public final class GtMachines {
             stats.gtSkippedNoOutput++;
             return false;
         }
-        if (r.mChances != null && r.mChances.length > 0 && r.mChances[0] < 10000) {
+        if (r.mOutputChances != null && r.mOutputChances.length > 0 && r.mOutputChances[0] < 10000) {
             // 主输出带概率 -> 不可靠的产出者,跳过
             stats.gtSkippedChance++;
             return false;
@@ -901,7 +901,7 @@ public final class GtMachines {
                 if (fout.getFluid() == null || fout.amount <= 0) {
                     continue;
                 }
-                if (r.mChances != null && r.mChances.length > 0 && r.mChances[0] < 10000) {
+                if (r.mOutputChances != null && r.mOutputChances.length > 0 && r.mOutputChances[0] < 10000) {
                     continue; // 输出带概率 -> 不可靠产者
                 }
                 // 物品输入校验(消耗计价的材料;通配/一次性工具输入会跳过该配方)

@@ -196,8 +196,13 @@ public final class EmcEngine {
         if (exact != null) {
             return EmcMath.max(exact, BigInteger.ZERO);
         }
-        BigInteger v = EmcMath.of(proxy.getValue(stack));
-        return v == null ? BigInteger.ZERO : v;
+        double peVal = proxy.getValue(stack);
+        if (!Double.isFinite(peVal) || peVal <= 0.0) {
+            return BigInteger.ZERO;
+        }
+        BigInteger v = java.math.BigDecimal.valueOf(peVal)
+            .toBigInteger();
+        return v == null || v.signum() < 0 ? BigInteger.ZERO : v;
     }
 
     /** 目标物品求值:永不返回"未知",最后兜底 0 */

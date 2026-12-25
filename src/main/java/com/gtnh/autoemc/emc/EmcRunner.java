@@ -443,10 +443,10 @@ public final class EmcRunner {
                 if (ProjectExpansionCompat.register(stack, cappedValue)) {
                     viaPx++;
                 } else {
-                    APICustomEMCMapper.instance.registerCustomEMC(
-                        stack,
-                        EmcMath.clampToPeInt(cappedValue)
-                            .intValue());
+                    double dVal = cappedValue.doubleValue();
+                    if (Double.isFinite(dVal) && dVal > 0.0) {
+                        APICustomEMCMapper.instance.registerCustomEMC(stack, Math.min(dVal, Double.MAX_VALUE));
+                    }
                 }
             }
             LOG.info(
