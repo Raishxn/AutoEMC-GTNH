@@ -196,13 +196,11 @@ public final class EmcEngine {
         if (exact != null) {
             return EmcMath.max(exact, BigInteger.ZERO);
         }
-        double peVal = proxy.getValue(stack);
-        if (!Double.isFinite(peVal) || peVal <= 0.0) {
+        moze_intel.projecte.math.ExactEMC exactPe = proxy.getValueExact(stack);
+        if (exactPe == null || exactPe.isZero()) {
             return BigInteger.ZERO;
         }
-        BigInteger v = java.math.BigDecimal.valueOf(peVal)
-            .toBigInteger();
-        return v == null || v.signum() < 0 ? BigInteger.ZERO : v;
+        return EmcMath.max(exactPe.floor(), BigInteger.ZERO);
     }
 
     /** 目标物品求值:永不返回"未知",最后兜底 0 */

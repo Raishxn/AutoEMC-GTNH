@@ -442,11 +442,9 @@ public final class EmcRunner {
                 // 没装则先在写回边界夹到 ProjectE 的 int 上界再写,游戏内可观察行为与改造前一致
                 if (ProjectExpansionCompat.register(stack, cappedValue)) {
                     viaPx++;
-                } else {
-                    double dVal = cappedValue.doubleValue();
-                    if (Double.isFinite(dVal) && dVal > 0.0) {
-                        APICustomEMCMapper.instance.registerCustomEMC(stack, Math.min(dVal, Double.MAX_VALUE));
-                    }
+                } else if (cappedValue.signum() > 0) {
+                    APICustomEMCMapper.instance
+                        .registerCustomEMCExact(stack, moze_intel.projecte.math.ExactEMC.of(cappedValue));
                 }
             }
             LOG.info(

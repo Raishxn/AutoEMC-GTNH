@@ -34,8 +34,8 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    // ProjectGTNH (double-based EMC API, built for GTNH 2.9.3)
-    devOnlyNonPublishable(project.files("../ProjectGTNH/build/libs/ProjectE-1.11.0-GTNH-2-9-x.52+37cd8b4c94-dirty-dev.jar"))
+    // ProjectGTNH (ExactEMC + AppliedE backport, built for GTNH 2.9.3)
+    devOnlyNonPublishable(project.files("../ProjectGTNH/build/libs/ProjectE-1.11.0-GTNH-2-9-x-appliede.25+a3210b0403-dirty-dev.jar"))
 
     // NEI-RecipeTree + NEI(GTNH fork):仅客户端 /projecte_autoemc 对齐配方树用,运行时软依赖
     devOnlyNonPublishable("neirecipetree:neirecipetree:0.0.5:dev")
